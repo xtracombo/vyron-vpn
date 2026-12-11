@@ -1,0 +1,53 @@
+name: Inspect Xray Library
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Xray Library
+        run: |
+          mkdir -p app/libs
+          curl -L --fail \
+            "https://github.com/2dust/AndroidLibV2rayLite/releases/download/v5.57.2/libv2ray.aar" \
+            -o app/libs/libv2ray.aar
+
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Inspect AAR API
+        run: |
+          unzip -p app/libs/libv2ray.aar classes.jar > classes.jar
+
+          mkdir -p report
+
+          jar tf classes.jar > report/classes.txt
+
+          while read -r file; do
+            case "$file" in
+              *.class)
+                case "$file" in
+                  *\$*) continue ;;
+                esac
+
+                class="${file%.class}"
+                class="${class//\//.}"
+
+                echo "===== $class =====" >> report/api.txt
+                javap -classpath classes.jar -public "$class" \
+                  >> report/api.txt 2>&1 || true
+                ;;
+            esac
+          done < report/classes.txt
+
+      - name: Upload API Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: XRAY-API-REPORT
+          path: report/
