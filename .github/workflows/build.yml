@@ -20,6 +20,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Check Manifest XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = "app/src/main/AndroidManifest.xml"
+          try:
+              ET.parse(path)
+              print("MANIFEST XML OK")
+          except Exception as e:
+              print("MANIFEST XML ERROR:", repr(e))
+              raise
+          PY
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -27,6 +40,7 @@ jobs:
 
       - name: Build APK
         run: gradle assembleDebug --stacktrace
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
