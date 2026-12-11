@@ -14,6 +14,15 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      
+      - name: Download Xray Engine
+        run: |
+          mkdir -p app/libs
+          curl -L --fail \
+            "https://github.com/2dust/AndroidLibV2rayLite/releases/download/v5.57.2/libv2ray.aar" \
+            -o app/libs/libv2ray.aar
+          ls -lh app/libs/libv2ray.aar
+          
       - name: Setup JDK
         uses: actions/setup-java@v4
         with:
