@@ -1,4 +1,3 @@
-
 package com.vyron.vpn
 
 import android.app.Activity
