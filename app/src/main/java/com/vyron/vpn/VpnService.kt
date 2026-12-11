@@ -1,4 +1,3 @@
-
 package com.vyron.vpn
 
 class VpnService : android.net.VpnService() {
