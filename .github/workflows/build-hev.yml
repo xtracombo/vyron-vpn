@@ -23,12 +23,17 @@ jobs:
         run: |
           cd hev-socks5-tunnel/jni
           ndk-build APP_ABI=arm64-v8a
-          echo "=== CARI SEMUA HASIL BUILD ==="
-          find . -type f \( -name "*.so" -o -name "*.a" \)
+
+      - name: Find and Prepare Library
+        run: |
+          mkdir -p output
+          find "$GITHUB_WORKSPACE" -name "libhev-socks5-tunnel.so" -type f -exec cp {} output/ \;
+          echo "=== FILE HASIL ==="
+          ls -lh output/
 
       - name: Upload HEV library
         uses: actions/upload-artifact@v4
         with:
           name: HEV-ARM64
-          path: hev-socks5-tunnel/jni/libs/arm64-v8a/libhev-socks5-tunnel.so
+          path: output/libhev-socks5-tunnel.so
           if-no-files-found: error
