@@ -1,0 +1,31 @@
+name: Build HEV Tunnel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout HEV source
+        run: |
+          mkdir hev-socks5-tunnel
+          cd hev-socks5-tunnel
+          git clone --recursive https://github.com/heiher/hev-socks5-tunnel jni
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r27c
+
+      - name: Build HEV
+        run: |
+          cd hev-socks5-tunnel/jni
+          ndk-build APP_ABI=arm64-v8a
+
+      - name: Upload HEV library
+        uses: actions/upload-artifact@v4
+        with:
+          name: HEV-ARM64
+          path: hev-socks5-tunnel/jni/libs/arm64-v8a/
