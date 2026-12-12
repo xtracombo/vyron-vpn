@@ -13,7 +13,7 @@ jobs:
           git clone --depth 1 --branch v5.57.2 \
             https://github.com/v2fly/v2ray-core.git v2ray-core
 
-            - name: Read system listener source
+      - name: Read system listener source
         run: |
           cd v2ray-core
 
