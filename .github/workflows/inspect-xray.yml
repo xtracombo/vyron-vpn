@@ -13,12 +13,15 @@ jobs:
           git clone --depth 1 --branch v5.57.2 \
             https://github.com/v2fly/v2ray-core.git v2ray-core
 
-      - name: Read system dialer source
+            - name: Read system listener source
         run: |
           cd v2ray-core
 
-          echo "=== SYSTEM DIALER ==="
-          sed -n '1,210p' transport/internet/system_dialer.go
+          echo "=== SYSTEM LISTENER ==="
+          sed -n '1,230p' transport/internet/system_listener.go
 
-          echo "=== DIALER ENTRY ==="
-          sed -n '1,130p' transport/internet/dialer.go
+          echo "=== LISTENER CONTROLLER REFERENCES ==="
+          grep -RInE \
+            'RegisterListenerController|controllers|Control:' \
+            transport/internet \
+            --include='*.go' || true
