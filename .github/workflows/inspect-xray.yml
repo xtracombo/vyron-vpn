@@ -13,6 +13,21 @@ jobs:
           git clone --depth 1 --branch v5.57.2 \
             https://github.com/v2fly/v2ray-core.git v2ray-core
 
+      - name: Inspect libv2ray callback API
+        run: |
+          git clone --depth 1 --branch v5.57.2 \
+            https://github.com/2dust/AndroidLibV2rayLite.git libv2ray
+
+          cd libv2ray
+
+          echo "=== GO FILES ==="
+          find . -maxdepth 3 -type f -name '*.go'
+
+          echo "=== CALLBACK AND JNI REFERENCES ==="
+          grep -RInE \
+            'CoreCallbackHandler|OnEmitStatus|RegisterDialerController|RegisterListenerController|//export|cgo' \
+            --include='*.go' .
+            
       - name: Read system listener source
         run: |
           cd v2ray-core
