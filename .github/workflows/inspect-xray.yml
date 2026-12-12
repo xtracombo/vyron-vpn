@@ -13,21 +13,12 @@ jobs:
           git clone --depth 1 --branch v5.57.2 \
             https://github.com/v2fly/v2ray-core.git v2ray-core
 
-      - name: Find socket dialer implementation
+      - name: Read system dialer source
         run: |
           cd v2ray-core
 
-          echo "=== DIALER FILES ==="
-          find transport/internet -type f -name '*.go'
+          echo "=== SYSTEM DIALER ==="
+          sed -n '1,210p' transport/internet/system_dialer.go
 
-          echo "=== SOCKET CONTROL REFERENCES ==="
-          grep -RInE \
-            'SystemDialer|DialContext|ControlContext|RawConn|Control:' \
-            transport/internet \
-            --include='*.go' || true
-
-          echo "=== ANDROID REFERENCES ==="
-          grep -RInE \
-            'android|protect|Protect' \
-            transport/internet \
-            --include='*.go' || true
+          echo "=== DIALER ENTRY ==="
+          sed -n '1,130p' transport/internet/dialer.go
