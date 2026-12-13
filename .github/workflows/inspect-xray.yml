@@ -23,6 +23,13 @@ jobs:
           echo "=== CONTROLLER REGISTRATION ==="
           grep -RIn 'RegisterDialerController' transport/internet
 
+      - name: Inspect UDP Listener Path
+        run: |
+          cd v2ray-core
+
+          echo "=== LISTENER LINES 55-180 ==="
+          sed -n '55,180p' transport/internet/system_listener.go
+          
       - name: Download AndroidLibV2rayLite
         run: |
           git clone https://github.com/2dust/AndroidLibV2rayLite.git libv2ray
