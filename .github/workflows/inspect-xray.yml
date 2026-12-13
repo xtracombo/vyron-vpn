@@ -21,35 +21,11 @@ jobs:
         run: |
           cd libv2ray
 
-          echo "=== CALLBACK AND CONTROLLER SOURCE ==="
-          sed -n '1,280p' libv2ray_main.go
+          echo "=== MAIN GO SOURCE ==="
+          cat libv2ray_main.go
 
           echo "=== BUILD WORKFLOW ==="
-          sed -n '1,100p' .github/workflows/main.yml
-          
-      - name: Inspect libv2ray source
-        run: |
-          cd libv2ray
-
-          echo "=== MAIN GO SOURCE ==="
-          sed -n '1,280p' libv2ray_main.go
-
-          echo "=== ROOT FILES ==="
-          ls -la
-
-          echo "=== BUILD REFERENCES ==="
-          grep -RInE \
-            'gomobile|bind|aar|gomobile.*bind|go build|gomobile' \
-            --include='*.yml' \
-            --include='*.yaml' \
-            --include='*.sh' \
-            --include='Makefile' \
-            --include='*.gradle' \
-            . || true
-
-          echo "=== CHECKOUT COMMIT ==="
-          git log -1 --oneline
-          git tag --points-at HEAD
+          cat .github/workflows/main.yml
             
       - name: Read system listener source
         run: |
