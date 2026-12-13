@@ -17,6 +17,16 @@ jobs:
         run: |
           git clone https://github.com/2dust/AndroidLibV2rayLite.git libv2ray
           
+      - name: Inspect Core Callback
+        run: |
+          cd libv2ray
+
+          echo "=== CALLBACK AND CONTROLLER SOURCE ==="
+          sed -n '1,280p' libv2ray_main.go
+
+          echo "=== BUILD WORKFLOW ==="
+          sed -n '1,100p' .github/workflows/main.yml
+          
       - name: Inspect libv2ray source
         run: |
           cd libv2ray
