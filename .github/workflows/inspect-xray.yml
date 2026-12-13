@@ -29,7 +29,21 @@ jobs:
 
           echo "=== LISTENER LINES 55-180 ==="
           sed -n '55,180p' transport/internet/system_listener.go
-          
+
+      - name: Inspect System Packet
+        run: |
+          cd v2ray-core
+
+          echo "=== LISTEN SYSTEM PACKET ==="
+          grep -RIn -A45 -B15 \
+            'func ListenSystemPacket' \
+            transport/internet \
+            --include='*.go'
+
+          echo "=== PACKET FUNCTION REFERENCES ==="
+          grep -RIn 'ListenSystemPacket(' \
+            --include='*.go' .
+            
       - name: Download AndroidLibV2rayLite
         run: |
           git clone https://github.com/2dust/AndroidLibV2rayLite.git libv2ray
