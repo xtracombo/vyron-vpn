@@ -13,6 +13,16 @@ jobs:
           git clone --depth 1 --branch v5.57.2 \
             https://github.com/v2fly/v2ray-core.git v2ray-core
 
+      - name: Inspect System Dialer
+        run: |
+          cd v2ray-core
+
+          echo "=== SYSTEM DIALER ==="
+          sed -n '1,220p' transport/internet/system_dialer.go
+
+          echo "=== CONTROLLER REGISTRATION ==="
+          grep -RIn 'RegisterDialerController' transport/internet
+
       - name: Download AndroidLibV2rayLite
         run: |
           git clone https://github.com/2dust/AndroidLibV2rayLite.git libv2ray
